@@ -185,12 +185,44 @@ if __name__ == "__main__":
     )
     print_report(r2, "8024 Main St — Townhouse + Retail (hypothetical)")
 
-    # Scenario 3: Conservative all-cash purchase
+    # Scenario 3: 8120 Main St — 50% down
     r3 = calculate_roi(
         purchase_price=599_900,
-        down_payment_pct=100,  # all cash
+        down_payment_pct=50,
         rehab_cost=50_000,
         monthly_residential_rent=2_000,
         monthly_commercial_rent=1_500,
     )
-    print_report(r3, "8120 Main St — All Cash Purchase")
+    print_report(r3, "8120 Main St — 50% Down")
+
+    # Scenario 4: 8120 Main St — All cash
+    r4 = calculate_roi(
+        purchase_price=599_900,
+        down_payment_pct=100,
+        rehab_cost=50_000,
+        monthly_residential_rent=2_000,
+        monthly_commercial_rent=1_500,
+    )
+    print_report(r4, "8120 Main St — All Cash (COCR: {:.2f}%)".format(
+        r4["cash_on_cash"]))
+
+    # Scenario 5: 8473 Main St — residential only, $389K
+    r5 = calculate_roi(
+        purchase_price=389_000,
+        down_payment_pct=20,
+        rehab_cost=15_000,
+        monthly_residential_rent=2_200,   # 3BR historic home estimate
+        monthly_commercial_rent=0,
+    )
+    print_report(r5, "8473 Main St — 3BR Residential ($389K)")
+
+    # Scenario 6: 8473 Main St — all cash
+    r6 = calculate_roi(
+        purchase_price=389_000,
+        down_payment_pct=100,
+        rehab_cost=15_000,
+        monthly_residential_rent=2_200,
+        monthly_commercial_rent=0,
+    )
+    print_report(r6, "8473 Main St — All Cash (COCR: {:.2f}%)".format(
+        r6["cash_on_cash"]))
